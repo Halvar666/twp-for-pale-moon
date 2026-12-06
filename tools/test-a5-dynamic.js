@@ -80,7 +80,8 @@ async function until(test, time=2500) {for(let t=0;t<time;t+=20){if(test())retur
   assert.strictEqual(ctx.TWPUXPLanguage.normalize('und'),null);
   ctx.TWPUXP.translateCurrentPage('auto','cs');
   await until(()=>a.nodeValue==='Přeloženo');
-  assert.strictEqual(history[0].source,'en');
+  assert.strictEqual(history[0].source,'auto',
+    'Manual Auto must be passed to the provider, not replaced by page metadata');
   assert.strictEqual(observers.length,1);
   const obs=observers[0];
   const prevCalls=calls;
@@ -92,10 +93,14 @@ async function until(test, time=2500) {for(let t=0;t<time;t+=20){if(test())retur
   obs.emit([{type:'childList',addedNodes:[p2],removedNodes:[]}]);
   await until(()=>b.nodeValue==='Přeloženo');
   assert.strictEqual(calls,prevCalls+1,'New paragraph must be translated exactly once');
+  assert.strictEqual(history[prevCalls].source,'auto',
+    'Dynamic additions must retain the active manual Auto source');
 
   a.nodeValue='Latest headline';
   obs.emit([{type:'characterData',target:a}]);
   await until(()=>a.nodeValue==='Přeloženo' && calls===prevCalls+2);
+  assert.strictEqual(history[prevCalls+1].source,'auto',
+    'Author-modified text must retain the active manual Auto source');
   ctx.TWPUXP.restoreCurrentPage();
   assert.strictEqual(a.nodeValue,'Latest headline','Restore must retain later author changes');
   assert.strictEqual(b.nodeValue,'Fresh news','Restore must undo added content translation');
@@ -104,6 +109,6 @@ async function until(test, time=2500) {for(let t=0;t<time;t+=20){if(test())retur
   obs.emit([{type:'childList',addedNodes:[p2]}]);
   await pause(700);
   assert.strictEqual(calls,afterRestoreCalls,'No background translation after restore');
-  console.log('PASS: language metadata, auto source, dynamic added nodes, self-update suppression, modified text, restore');
+  console.log('PASS: language metadata detection, provider Auto, dynamic source retention, self-update suppression, modified text, restore');
   process.exit(0); // Assertions are complete; discard mock browser's pending timer.
 })().catch(e=>{console.error(e);process.exit(1);});
