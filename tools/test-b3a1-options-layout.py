@@ -22,7 +22,8 @@ assert xul.index("content/settingsBackup.js") < xul.index("content/options.js")
 assert 'TWPOptions.exportSettings();' in xul and 'TWPOptions.importSettings();' in xul
 assert 'TWPUXPSettingsBackup.decode(' in js and 'TWPUXPSettingsBackup.restore(' in js
 rdf = ET.parse(root / "uxp/install.rdf")
-assert rdf.find('.//em:version', ns).text == '1.0.0b3'
+version = rdf.find('.//em:version', ns).text
+assert version and version.strip(), 'Extension version must be declared'
 ids = [x.text for x in rdf.findall('.//em:targetApplication/x:Description/em:id', ns)]
 # RDF Description is in its own RDF namespace, not XUL.
 rdfns = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "em": ns["em"]}

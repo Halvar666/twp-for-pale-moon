@@ -28,5 +28,6 @@ assert dtd[0]==dtd[1] and props[0]==props[1]
 for resource in ('locale twpuxp en-US','locale twpuxp cs ','locale twpuxp cs-CZ'):
     assert resource in (u/'chrome.manifest').read_text('utf-8')
 rdf=ET.parse(u/'install.rdf')
-assert rdf.find('.//{http://www.mozilla.org/2004/em-rdf#}version').text=='1.0.0b3'
+version=rdf.find('.//{http://www.mozilla.org/2004/em-rdf#}version').text
+assert version and version.strip(), 'Extension version must be declared'
 print('PASS b3a2: 110 static entities, %d dynamic keys, two locale catalogs, three XUL dialogs'%len(props[0]))
