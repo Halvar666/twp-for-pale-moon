@@ -1,11 +1,16 @@
 # TWP for Pale Moon
 
-**Version:** 1.0.0b3 (third public beta)  
+**Version:** 1.0.0b3a8 (development test build; stable beta: 1.0.0b3)  
 **Platform:** Pale Moon 33–35 declared (primary browser); Basilisk 52.9.* has **basic compatibility**. The maintainer has confirmed that Basilisk toolbar placement remains stable after restarts; full feature testing there is not claimed.  
 **License:** MPL 2.0 (see `LICENSE` and `CREDITS-UXP.md`)  
 **Origin:** Unofficial native port of [TWP – Translate Web Pages](https://github.com/FilipePS/Traduzir-paginas-web) by FilipePS. This is **not an official release** of upstream TWP.
 
 The port adds a native toolbar button, translation popup, language settings and page/selection translation to Pale Moon. The complete upstream WebExtension source snapshot is preserved in `src/` for reference; executable Pale Moon code lives separately in `uxp/`. This is a community-developed port, not endorsed by the original TWP developer.
+
+## b3a8 test changes
+
+- Manual full-page and selected-text Auto requests are passed to the chosen provider instead of being forced to the document's declared HTML language.
+- Explicit source-language choices and metadata-driven automatic site rules remain unchanged.
 
 ## b3 features and compatibility notes
 
@@ -39,7 +44,7 @@ The port adds a native toolbar button, translation popup, language settings and 
 - The provider still receives the **translated text and public/VPN IP address**. Privacy-enhanced requests are **not anonymity**. See [`docs/PRIVACY-UXP.md`](docs/PRIVACY-UXP.md).
 - Translation support does **not** include cross-origin iframe DOMs or every original WebExtension TWP feature. Google and Bing were tested on large pages, but provider availability cannot be guaranteed.
 - Storing translations on disk can expose personal/sensitive page text to anyone with access to the local profile. Enable persistent cache only if acceptable; turning it off does **not** delete prior entries. Private windows do not use the persistent cache.
-- **Beta software, not a stable release.** The 1.0.0b3 beta build is covered by 58 offline regression suites, including settings backups, multiline text, provider contracts, context-menu behavior, and toolbar placement. Real-world testing of all supported browser versions and translation providers is not complete.
+- **Beta software, not a stable release.** The 1.0.0b3 stable beta passed 58 offline regression suites. The b3a8 test branch adds a multilingual Auto regression suite; targeted page-controller and selected-text checks pass, but the complete suite and live browser/provider testing remain pending.
 
 ## Install / update
 

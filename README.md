@@ -2,11 +2,11 @@
 
 **Unofficial native UXP port** of [TWP — Translate Web Pages](https://github.com/FilipePS/Traduzir-paginas-web) for the **Pale Moon** web browser.
 
-**Current beta: 1.0.0b3** · Primary browser: Pale Moon 35 · **MPL 2.0**
+**Current development test build: 1.0.0b3a8** · Stable beta: 1.0.0b3 · Primary browser: Pale Moon 35 · **MPL 2.0**
 
 This project is a community port and is **not affiliated with or endorsed by** the original TWP developer.
 
-> **1.0.0b3 — Third public beta:** Adds JSON settings backup/restore, eight UI languages, favorite targets, a custom dictionary, and improved translation-service error handling. The final a7 stabilization changed no translation logic.
+> **1.0.0b3a8 test build:** Corrects source-language handling for manual translation of multilingual pages and selected text. The 1.0.0b3 stable beta remains the latest public release.
 
 ## Features
 
@@ -26,7 +26,7 @@ This project is a community port and is **not affiliated with or endorsed by** t
 
 ## Installation
 
-Install `TWP-for-Pale-Moon-UXP-1.0.0b3.xpi` from the GitHub Release once published, or install the XPI through the browser Add-ons Manager. Upgrading from the b1/b2 releases or b3 test builds retains the add-on ID and saved preferences. The manifest declares Pale Moon **33.0–35.*** and Basilisk **52.9.0–52.9.***. The Basilisk compatibility target uses the historical Firefox application ID; it does **not** imply compatibility with Firefox or full regression coverage in Basilisk. Pale Moon remains the primary target.
+Install the stable `TWP-for-Pale-Moon-UXP-1.0.0b3.xpi` from the GitHub Release once published, or install an XPI through the browser Add-ons Manager. To test this branch, build `TWP-for-Pale-Moon-UXP-1.0.0b3a8.xpi` locally. The test build retains the add-on ID and saved preferences. The manifest declares Pale Moon **33.0–35.*** and Basilisk **52.9.0–52.9.***. The Basilisk compatibility target uses the historical Firefox application ID; it does **not** imply compatibility with Firefox or full regression coverage in Basilisk. Pale Moon remains the primary target.
 
 ## Build and test
 
