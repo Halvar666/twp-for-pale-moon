@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""b3a7: reproducible packaging, locale completeness and exact install targets."""
+"""b3a8: reproducible packaging, locale completeness and exact install targets."""
 from pathlib import Path
 import hashlib
 import subprocess
@@ -33,14 +33,16 @@ with tempfile.TemporaryDirectory(prefix='twp-b3a7-') as work:
         xml = ET.fromstring(xpi.read('install.rdf'))
         manifest_desc = xml.find(f'.//{RDF}Description[@about="urn:mozilla:install-manifest"]')
         assert manifest_desc is not None
-        assert manifest_desc.find(f'{EM}version').text == '1.0.0b3'
+        source_xml = ET.parse(ROOT/'uxp/install.rdf')
+        expected_version = source_xml.find(f'.//{EM}version').text
+        assert manifest_desc.find(f'{EM}version').text == expected_version
         assert manifest_desc.find(f'{EM}id').text == 'twp-uxp-prototype@unofficial.local'
         apps = manifest_desc.findall(f'{EM}targetApplication/{RDF}Description')
         assert {(a.find(f'{EM}id').text, a.find(f'{EM}minVersion').text, a.find(f'{EM}maxVersion').text)
                 for a in apps} == {
                 ('{8de7fcbb-c55c-4fbe-bfc5-fc555c87dbc4}','33.0','35.*'),
                 ('{ec8030f7-c20a-464f-9b0e-13a3a9e97384}','52.9.0','52.9.*')}, 'Changed app compatibility'
-        assert b'1.0.0b3' in xpi.read('README.txt')
+        assert expected_version.encode('utf-8') in xpi.read('README.txt')
         assert b'FilipePS' in xpi.read('CREDITS.txt')
         manifest = xpi.read('chrome.manifest').decode('utf-8')
         for locale in LOCALES:
