@@ -19,13 +19,15 @@ ctx.TWPUXP.translateSelectedText();
 if(dialogs.length!==1||dialogs[0][3].original!=='Lorem ipsum dolor sit amet.  '||dialogs[0][3].source!=='de')throw Error('failed original selection');
 let got;
 dialogs[0][3].request((error,txt)=>{if(error)throw error;got=txt});
-if(got!=='<cs>Lorem ipsum dolor sit amet.  '||calls.length!==1)throw Error('request failed '+got);
-console.log('PASS ordinary selected text, auto language and provider invocation');
+if(got!=='<cs>Lorem ipsum dolor sit amet.  '||calls.length!==1||calls[0].from!=='auto')
+  throw Error('Auto source was not delegated to provider: '+got+' / '+(calls[0]&&calls[0].from));
+console.log('PASS ordinary selected text: Auto delegated to provider, page-language hint retained for Swap');
 // Test much longer selections (under 20K), request must not drop chars.
 page.defaultView.getSelection=()=>Array.from({length:2000},()=> 'hello').join(' ');
 dialogs.length=0;calls.length=0;
 ctx.TWPUXP.translateSelectedText();
 let longResult;
 dialogs[0][3].request((err,val)=>{if(err)throw err;longResult=val});
-if(!longResult || !longResult.includes('<cs>') || longResult.length < 9500 || calls.length < 2) throw Error('long selection mishandled '+(longResult||'').length+' calls '+calls.length);
+if(!longResult || !longResult.includes('<cs>') || longResult.length < 9500 || calls.length < 2 ||
+   calls.some(c=>c.from!=='auto')) throw Error('long Auto selection mishandled '+(longResult||'').length+' calls '+calls.length);
 console.log('PASS long selected text, '+calls.reduce((a,c)=>a+c.texts.length,0)+' segments / '+calls.length+' batched provider calls');

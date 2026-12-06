@@ -1,3 +1,9 @@
+## 1.0.0b3a8 — Multilingual Auto source handling (unreleased test build)
+
+- [Fixed] Manual full-page translation with source Auto now passes `auto` to the selected provider instead of forcing the document's `<html lang>` value on every paragraph.
+- [Fixed] Selected-text Auto requests also delegate source detection to the provider; explicitly selected source languages remain unchanged.
+- [Tests] Added a multilingual French/Czech forum regression with misleading `lang="en-US"` metadata. Automatic site translation remains metadata-driven.
+
 ## 1.0.0b3 — Third public beta
 
 [Added] Versioned JSON settings backup/restore with optional API key handling; local cache excluded.
