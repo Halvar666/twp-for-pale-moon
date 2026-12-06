@@ -196,15 +196,15 @@ var TWPUXPPageController = (function () {
     if (!isDynamic && state.originals.length) restoreCurrentPage();
     if (!isDynamic && !options.automatic) {
       // An explicit source selected in the toolbar menu is remembered.
-      // "auto" first uses the page's <html lang> / content-language metadata;
-      // if absent, the translation provider detects it from text content.
+      // Keep "auto" as a provider instruction. A page-level language tag
+      // may describe the interface rather than every paragraph on the page.
       setString("from", requestedSource);
       setString("to", to);
     }
-    // For manual translation, a Japanese/other CJK document embedded in an
-    // English-language website must not be forced to translate from English.
-    // Auto-translation rules continue to rely on declared page metadata.
-    from = requestedSource === "auto" ? TWPUXPLanguage.detect(doc) : requestedSource;
+    // Manual Auto is delegated to the provider so mixed-language pages can
+    // be detected from their submitted text. Automatic site rules set
+    // requestedSource from page metadata above and remain metadata-driven.
+    from = requestedSource;
     var service = isDynamic ? (state.service || 'google') : getString('translationService','google');
     if (!TWPUXPProviders.has(service)) service = 'google';
     if (!isDynamic) { state.source = from; state.target = to; state.service = service; }
@@ -225,16 +225,6 @@ var TWPUXPPageController = (function () {
     if (!pieces.length) {
       if (!isDynamic) status(doc, L("page.noNodes", "No eligible text nodes on this page"), true);
       return;
-    }
-    if (!options.automatic && !isDynamic && requestedSource === "auto" &&
-        typeof TWPUXPLanguage.detectForText === "function") {
-      var sourceSample = "";
-      for (var sampleIndex = 0; sampleIndex < pieces.length && sourceSample.length < 24000; sampleIndex++)
-        sourceSample += pieces[sampleIndex].originals.join(" ") + " ";
-      from = TWPUXPLanguage.detectForText(doc, sourceSample);
-      // Dynamic translation reuses state.source; keep it consistent with the
-      // source language actually sent to the provider on the initial page.
-      state.source = from;
     }
     pieces = TWPUXPPageTranslator.prioritizeVisible(pieces, doc);
     if (!isDynamic) {

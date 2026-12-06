@@ -39,10 +39,10 @@ var TWPUXPLanguage = (function () {
     }
     return "auto";
   }
-  // A page can declare English for its UI while embedding a Japanese README,
-  // e.g. GitHub. Only when the user selects "auto" for a MANUAL translation,
-  // prefer the provider's real text-based detection on an obvious script
-  // mismatch. Leave explicit source choices and site-language auto rules alone.
+  // A page can declare one language for its UI while embedding text in
+  // another script. This helper supplies only a best-effort source hint for
+  // the selection dialog's Swap action. Actual Auto requests are passed to
+  // the provider unchanged; automatic site rules continue to use page metadata.
   function detectForText(doc, text) {
     var metadata = detect(doc);
     if (metadata === "auto" || !text) return metadata;

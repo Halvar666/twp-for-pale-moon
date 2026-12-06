@@ -43,6 +43,8 @@ var TWPUXPSelectionController = (function () {
     var selection = selectionOverride && selectionOverride.text ? selectionOverride : getSelectionInfo();
     if (!selection) { window.alert("Select some text on a web page first."); return; }
     var fromPreference = getString("from", "auto");
+    // Retain a best-effort page-language hint for the dialog's Swap action.
+    // Actual Auto requests below are passed to the provider unchanged.
     var source = fromPreference === "auto" ?
       (TWPUXPLanguage.detectForText ? TWPUXPLanguage.detectForText(selection.doc, selection.text) :
         TWPUXPLanguage.detect(selection.doc)) : fromPreference;
@@ -81,9 +83,9 @@ var TWPUXPSelectionController = (function () {
         if (!chosenSource || !chosenTarget) {
           callback(new Error("Choose a source and target language")); return;
         }
-        var requestSource = chosenSource === "auto" ?
-          (TWPUXPLanguage.detectForText ? TWPUXPLanguage.detectForText(originDoc, selection.text) :
-            TWPUXPLanguage.detect(originDoc)) : chosenSource;
+        // Auto must remain Auto here; page metadata may not describe the
+        // selected text, especially when it comes from a multilingual forum.
+        var requestSource = chosenSource;
         // Preserve the chosen direction for the next selection and toolbar
         // invocation, without altering the translation state of this page.
         setString("from", chosenSource);
