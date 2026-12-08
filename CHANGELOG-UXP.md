@@ -8,7 +8,7 @@
 
 [Verified] The reported multilingual French/Czech Pale Moon forum page was tested in the browser with Google, Bing and experimental DeepL; all three translated it correctly.
 
-[Tests] The RC source branch passed 59/59 offline regression suites before the final version/documentation cleanup. A complete test and reproducible-package run is required again on the final RC1 tree.
+[Tests] Final RC1 source: 59/59 offline regression suites passed (0 failures/timeouts). The clean-package test confirmed two byte-identical builds, archive integrity, 63 runtime files, all eight UI locales, unchanged add-on identity and declared application targets. The final XPI was installed in Pale Moon 35; the maintainer reported no regressions.
 
 [Compatibility] Pale Moon 33–35 remains the primary target; Basilisk 52.9.x retains basic compatibility. New Moon and historical Firefox are not supported.
 
