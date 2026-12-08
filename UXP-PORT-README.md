@@ -49,7 +49,7 @@ The port adds a native toolbar button, translation popup, language settings and 
 - The provider still receives the **translated text and public/VPN IP address**. Privacy-enhanced requests are **not anonymity**. See [`docs/PRIVACY-UXP.md`](docs/PRIVACY-UXP.md).
 - Translation support does **not** include cross-origin iframe DOMs or every original WebExtension TWP feature. Google and Bing were tested on large pages, but provider availability cannot be guaranteed.
 - Storing translations on disk can expose personal/sensitive page text to anyone with access to the local profile. Enable persistent cache only if acceptable; turning it off does **not** delete prior entries. Private windows do not use the persistent cache.
-- **Release candidate:** 1.0.0rc1 is a pre-release, not a final stable release. Before the RC1 metadata cleanup, the b3a8 source branch passed 59/59 offline regression suites. The maintainer also confirmed in Pale Moon that Google, Bing and experimental DeepL all translate the reported multilingual forum page correctly. The complete suite and clean package must be rerun against the final RC1 source tree.
+- **Release candidate:** 1.0.0rc1 is a pre-release, not a final stable release. The final RC1 source passed 59/59 offline regression suites; the clean-package test confirmed byte-identical repeat builds, archive integrity, 63 runtime files, all eight UI locales, unchanged add-on identity and application targets. The maintainer confirmed that the reported multilingual forum page translates correctly with Google, Bing and experimental DeepL, then installed the final RC1 package in Pale Moon 35 and reported no regressions.
 
 ## Install / update
 
@@ -93,7 +93,7 @@ For the historical a32 scheduler lifecycle and error recovery acceptance criteri
 ## Manual smoke test for 1.0.0rc1
 
 1. Install RC1 over 1.0.0b3 in Pale Moon 35 without resetting preferences. Verify the add-on ID, toolbar placement, saved site rules, favorites, dictionary and shortcuts remain intact.
-2. On the reported multilingual Pale Moon forum page (document metadata declares `lang="en-US"` while the posts contain French and Czech), choose source **Auto** and test full-page translation with Google, Bing and DeepL. The maintainer has already confirmed that all three services translate this page correctly in the pre-RC1 test build.
+2. On the reported multilingual Pale Moon forum page (document metadata declares `lang="en-US"` while the posts contain French and Czech), choose source **Auto** and test full-page translation with Google, Bing and DeepL. The maintainer confirmed that all three services translate this page correctly in the final RC1 test cycle.
 3. Test selected-text translation with Auto on both French and Czech text. Confirm an explicitly selected source language still overrides Auto.
 4. Verify automatic site/language rules continue to use the page's declared language metadata and are not changed by the manual Auto fix.
 5. Verify Restore original, dynamic content, cancellation during an in-flight request, and retry after a service error.
