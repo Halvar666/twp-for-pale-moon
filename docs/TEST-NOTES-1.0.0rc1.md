@@ -10,19 +10,15 @@ The main correction changes manual source-language Auto handling:
 - Explicit source-language choices remain unchanged.
 - Automatic site translation rules continue to use document-language metadata.
 
-## Verification already completed on the pre-RC1 source
+## Final RC1 verification
 
-- **59/59 offline regression suites passed**, including dynamic content, page translation, selected text, automatic metadata policy, restore, packaging, locale coverage and application identity.
+- **59/59 offline regression suites passed** on the final RC1 source (0 failures, 0 timeouts), including dynamic content, page translation, selected text, automatic metadata policy, restore, packaging, locale coverage and application identity.
+- The RC1 clean-package test built the XPI twice and confirmed byte-identical output, archive integrity, 63 runtime files, all eight UI locales, the expected version, unchanged add-on ID and both declared application targets.
+- Final XPI: `TWP-for-Pale-Moon-UXP-1.0.0rc1.xpi`
+- Final XPI SHA256: `5885272f96ddaeb4a1fd8ee6bbd05b30daaea0eb61c5368aaa61bfb089bbcf24`
 - In Pale Moon, the reported multilingual French/Czech forum page with `lang="en-US"` was tested using Google Translate, Bing Translator and experimental DeepL. All three services translated it correctly.
+- The maintainer installed the final RC1 package in Pale Moon 35 and reported no regressions; existing features continue to work.
 - The original upstream WebExtension source snapshot in `src/` remains unmodified.
 - Add-on ID and declared Pale Moon/Basilisk application targets are unchanged.
 
-## Final RC1 release gate
-
-After merging this release-candidate cleanup:
-1. Run `python3 tools/run-uxp-tests.py` and record the full result.
-2. Build the XPI twice and confirm byte-for-byte reproducibility.
-3. Inspect the XPI for version `1.0.0rc1`, extension ID, application targets, eight locale catalogs and the expected 63 runtime entries.
-4. Install the final RC1 package over the previous beta in Pale Moon 35 and verify saved settings and toolbar placement.
-
-The live test above confirms the reported multilingual-page regression only; it is not a claim that every provider feature or every supported browser version has been exhaustively tested.
+The browser smoke test is maintainer-reported and confirms the tested Pale Moon 35 environment. It does not establish exhaustive certification of every provider feature or every supported browser version.
