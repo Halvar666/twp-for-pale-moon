@@ -13,7 +13,8 @@ The first release candidate follows the 1.0.0b3 public beta. This build focuses 
 
 ### [Verified]
 - The reported multilingual Pale Moon forum page (French and Czech content with `lang="en-US"` metadata) was tested in Pale Moon using Google Translate, Bing Translator and experimental DeepL. All three services translated it correctly.
-- The pre-RC1 source branch passed **59/59 offline regression suites**. The final RC1 source should be rebuilt and the complete suite rerun before publication.
+- The final RC1 source passed **59/59 offline regression suites**. The clean-package check also confirmed two byte-identical XPI builds, archive integrity, all 63 runtime files, eight UI locales, the unchanged add-on ID and declared application targets.
+- The final RC1 package was installed and checked in Pale Moon 35. The maintainer reported no regressions and confirmed that the existing features continue to work.
 
 ### [Compatibility]
 - **Pale Moon 33–35** (primary target).
