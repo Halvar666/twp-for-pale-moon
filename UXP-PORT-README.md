@@ -93,7 +93,7 @@ For the historical a32 scheduler lifecycle and error recovery acceptance criteri
 ## Manual smoke test for 1.0.0rc1
 
 1. Install RC1 over 1.0.0b3 in Pale Moon 35 without resetting preferences. Verify the add-on ID, toolbar placement, saved site rules, favorites, dictionary and shortcuts remain intact.
-2. On the reported multilingual Pale Moon forum page (document metadata declares `lang="en-US"` while the posts contain French and Czech), choose source **Auto** and test full-page translation with Google, Bing and DeepL. The maintainer has already confirmed that all three services translate this page correctly in the b3a8 test build.
+2. On the reported multilingual Pale Moon forum page (document metadata declares `lang="en-US"` while the posts contain French and Czech), choose source **Auto** and test full-page translation with Google, Bing and DeepL. The maintainer has already confirmed that all three services translate this page correctly in the pre-RC1 test build.
 3. Test selected-text translation with Auto on both French and Czech text. Confirm an explicitly selected source language still overrides Auto.
 4. Verify automatic site/language rules continue to use the page's declared language metadata and are not changed by the manual Auto fix.
 5. Verify Restore original, dynamic content, cancellation during an in-flight request, and retry after a service error.
