@@ -1,8 +1,18 @@
-## 1.0.0b3a8 — Multilingual Auto source handling (unreleased test build)
+## 1.0.0rc1 — First Release Candidate
 
-- [Fixed] Manual full-page translation with source Auto now passes `auto` to the selected provider instead of forcing the document's `<html lang>` value on every paragraph.
-- [Fixed] Selected-text Auto requests also delegate source detection to the provider; explicitly selected source languages remain unchanged.
-- [Tests] Added a multilingual French/Czech forum regression with misleading `lang="en-US"` metadata. Automatic site translation remains metadata-driven.
+[Fixed] Manual full-page translation with source Auto now passes `auto` to the selected provider instead of forcing the document's `<html lang>` value onto every paragraph. Mixed-language pages can therefore be detected from the text actually submitted for translation.
+
+[Fixed] Selected-text Auto requests also delegate source detection to the provider. Explicitly selected source languages remain unchanged.
+
+[Preserved] Automatic site translation rules continue to use declared page-language metadata; the manual Auto change does not alter automatic-translation policy.
+
+[Verified] The reported multilingual French/Czech Pale Moon forum page was tested in the browser with Google, Bing and experimental DeepL; all three translated it correctly.
+
+[Tests] The RC source branch passed 59/59 offline regression suites before the final version/documentation cleanup. A complete test and reproducible-package run is required again on the final RC1 tree.
+
+[Compatibility] Pale Moon 33–35 remains the primary target; Basilisk 52.9.x retains basic compatibility. New Moon and historical Firefox are not supported.
+
+[Scope] No new user-facing features. DeepL remains experimental; providers use unofficial endpoints that may change or rate-limit requests.
 
 ## 1.0.0b3 — Third public beta
 

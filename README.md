@@ -2,11 +2,11 @@
 
 **Unofficial native UXP port** of [TWP — Translate Web Pages](https://github.com/FilipePS/Traduzir-paginas-web) for the **Pale Moon** web browser.
 
-**Current development test build: 1.0.0b3a8** · Stable beta: 1.0.0b3 · Primary browser: Pale Moon 35 · **MPL 2.0**
+**Current release candidate: 1.0.0rc1** · Previous public beta: 1.0.0b3 · Primary browser: Pale Moon 35 · **MPL 2.0**
 
 This project is a community port and is **not affiliated with or endorsed by** the original TWP developer.
 
-> **1.0.0b3a8 test build:** Corrects source-language handling for manual translation of multilingual pages and selected text. The 1.0.0b3 stable beta remains the latest public release.
+> **1.0.0rc1 — First Release Candidate:** Fixes manual Auto source detection on multilingual pages and selected text. Explicit source choices and metadata-driven automatic site rules retain their existing behavior. No new user-facing features are introduced.
 
 ## Features
 
@@ -18,6 +18,7 @@ This project is a community port and is **not affiliated with or endorsed by** t
 - Keyboard shortcuts, original-text-on-hover and customizable toolbar button.
 - Optional on-page progress notifications (**disabled by default**); errors remain visible.
 - Improved multiline selection and Markdown/README change-history translation with preserved line breaks and blank lines.
+- Manual Auto source detection is delegated to the provider for mixed-language pages; automatic site rules remain metadata-driven.
 - Page context submenu: translate, always translate the current site, forget that site’s translation preference, restore original.
 - Basic Basilisk 52.9.x compatibility (toolbar-placement preservation verified by the maintainer).
 - Native XUL UI localization in eight languages (English, Czech, German, French, Spanish, Polish, Slovak, Italian).
@@ -26,7 +27,7 @@ This project is a community port and is **not affiliated with or endorsed by** t
 
 ## Installation
 
-Install the stable `TWP-for-Pale-Moon-UXP-1.0.0b3.xpi` from the GitHub Release once published, or install an XPI through the browser Add-ons Manager. To test this branch, build `TWP-for-Pale-Moon-UXP-1.0.0b3a8.xpi` locally. The test build retains the add-on ID and saved preferences. The manifest declares Pale Moon **33.0–35.*** and Basilisk **52.9.0–52.9.***. The Basilisk compatibility target uses the historical Firefox application ID; it does **not** imply compatibility with Firefox or full regression coverage in Basilisk. Pale Moon remains the primary target.
+Install `TWP-for-Pale-Moon-UXP-1.0.0rc1.xpi` from the GitHub Release (Pre-release) when published, or install the locally built XPI through Pale Moon's Add-ons Manager. Updating from 1.0.0b3 preserves the existing add-on ID and saved preferences. The manifest declares Pale Moon **33.0–35.*** and Basilisk **52.9.0–52.9.***. The Basilisk compatibility target uses the historical Firefox application ID; it does **not** imply compatibility with Firefox or full regression coverage in Basilisk. Pale Moon remains the primary target.
 
 ## Build and test
 
@@ -51,4 +52,4 @@ The blue project-specific translation icon was generated using ChatGPT, revised 
 
 This repository includes the original upstream source for reference and license compliance. The upstream project's own README has been moved to [`upstream/README-original-TWP.md`](upstream/README-original-TWP.md) to avoid confusion with the port.
 
-> **Previous release:** [1.0.0b2 notes](docs/RELEASE-NOTES-1.0.0b2.md). See [1.0.0b3 notes](docs/RELEASE-NOTES-1.0.0b3.md) for this beta.
+> **Previous public beta:** [1.0.0b3 notes](docs/RELEASE-NOTES-1.0.0b3.md). See [1.0.0rc1 release notes](docs/RELEASE-NOTES-1.0.0rc1.md) for the current candidate.
