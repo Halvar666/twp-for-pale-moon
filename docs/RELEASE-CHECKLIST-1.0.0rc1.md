@@ -2,7 +2,7 @@
 
 ## Source and build
 
-- [ ] Merge the RC1 source branch into `main`; confirm the original upstream `src/` snapshot is unchanged.
+- [x] Merge the RC1 source branch into `main`; confirmed the original upstream `src/` snapshot is unchanged.
 - [ ] Confirm `uxp/install.rdf`, the packaged `README.txt` and the About dialog report `1.0.0rc1`.
 - [ ] Run `python3 tools/run-uxp-tests.py`; require all suites to pass with zero failures/timeouts.
 - [ ] Run `python3 tools/build-uxp.py` twice; confirm byte-identical XPI files and record SHA256.
@@ -18,7 +18,7 @@
 
 ## GitHub release
 
-- [ ] Push/merge the final source to `main`.
+- [x] Merge the final RC1 source and documentation to `main`.
 - [ ] Create tag `1.0.0rc1` on the final source commit.
 - [ ] Publish GitHub Release `TWP for Pale Moon 1.0.0rc1` as **Pre-release**.
 - [ ] Attach `TWP-for-Pale-Moon-UXP-1.0.0rc1.xpi` and paste `docs/RELEASE-NOTES-1.0.0rc1.md`.
