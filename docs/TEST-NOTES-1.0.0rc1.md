@@ -15,7 +15,7 @@ The main correction changes manual source-language Auto handling:
 - **59/59 offline regression suites passed** on the final RC1 source (0 failures, 0 timeouts), including dynamic content, page translation, selected text, automatic metadata policy, restore, packaging, locale coverage and application identity.
 - The RC1 clean-package test built the XPI twice and confirmed byte-identical output, archive integrity, 63 runtime files, all eight UI locales, the expected version, unchanged add-on ID and both declared application targets.
 - Final XPI: `TWP-for-Pale-Moon-UXP-1.0.0rc1.xpi`
-- Final XPI SHA256: `5885272f96ddaeb4a1fd8ee6bbd05b30daaea0eb61c5368aaa61bfb089bbcf24`
+- Final XPI SHA256: `7f89bcc8eae459625faee8e3266a3c0b8fa9fb027a92daecce71b4b20ec4d29c`
 - In Pale Moon, the reported multilingual French/Czech forum page with `lang="en-US"` was tested using Google Translate, Bing Translator and experimental DeepL. All three services translated it correctly.
 - The maintainer installed the final RC1 package in Pale Moon 35 and reported no regressions; existing features continue to work.
 - The original upstream WebExtension source snapshot in `src/` remains unmodified.
