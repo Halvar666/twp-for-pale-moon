@@ -1,23 +1,28 @@
 # TWP for Pale Moon
 
-**Version:** 1.0.0b3a8 (development test build; stable beta: 1.0.0b3)  
+**Version:** 1.0.0rc1 (first release candidate; previous public beta: 1.0.0b3)  
 **Platform:** Pale Moon 33–35 declared (primary browser); Basilisk 52.9.* has **basic compatibility**. The maintainer has confirmed that Basilisk toolbar placement remains stable after restarts; full feature testing there is not claimed.  
 **License:** MPL 2.0 (see `LICENSE` and `CREDITS-UXP.md`)  
 **Origin:** Unofficial native port of [TWP – Translate Web Pages](https://github.com/FilipePS/Traduzir-paginas-web) by FilipePS. This is **not an official release** of upstream TWP.
 
 The port adds a native toolbar button, translation popup, language settings and page/selection translation to Pale Moon. The complete upstream WebExtension source snapshot is preserved in `src/` for reference; executable Pale Moon code lives separately in `uxp/`. This is a community-developed port, not endorsed by the original TWP developer.
 
-## b3a8 test changes
+## 1.0.0rc1 changes
 
-- Manual full-page and selected-text Auto requests are passed to the chosen provider instead of being forced to the document's declared HTML language.
-- Explicit source-language choices and metadata-driven automatic site rules remain unchanged.
+- Manual full-page translation with source Auto is passed to the selected provider instead of being forced to the document's declared `<html lang>` value. This allows mixed-language pages to be detected from their actual text.
+- Selected-text Auto requests use the same provider-side detection.
+- Explicit source-language choices are unchanged.
+- Automatic site translation rules remain metadata-driven; the manual Auto change does not alter their policy.
+- No new user-facing features were added in this release candidate.
 
-## b3 features and compatibility notes
+## Features carried forward from 1.0.0b3
 
 - Preferences → **Backup and restore**: export/import versioned JSON settings. Imports are validated before any preference is written; write errors trigger rollback. The SQLite translation cache and internal toolbar-position marker are never included. API key export is opt-in; importing an included key requires a separate confirmation.
-- The translation-service chooser is enclosed in a horizontal XUL box to avoid vertical flex expansion with some older native themes. This is a best-effort layout adjustment, **not** New Moon 28 compatibility support.
-- b3 includes native English and Czech UI strings. b3 adds German, French, Spanish, Polish, Slovak and Italian. The browser UI locale selects the language; translation target language and stored codes are unchanged. Language names still come from the TWP catalog. New translations should be checked by native speakers.
-- Pale Moon 33–35 remains the primary target; Basilisk 52.9.x retains basic compatibility. The eight translations are initial drafts and may need proofreading.
+- Native XUL UI localization in eight languages: English, Czech, German, French, Spanish, Polish, Slovak and Italian. Non-English translations are initial drafts and may need native-speaker proofreading.
+- Up to three favorite target languages, available in the toolbar translation popup and included in JSON settings backups.
+- Optional case-sensitive custom dictionary for exact terms and replacements (`source => replacement`); dictionary matching is limited to individual text nodes.
+- Conservative provider backoff: Google/Bing honor HTTP 429 Retry-After; experimental DeepL stops on HTTP 429 and allows only a bounded retry for transient failures.
+- Basic Basilisk 52.9.x compatibility remains a secondary target. The defensive service-chooser layout is not a New Moon 28 compatibility claim.
 
 ## Features
 
@@ -44,7 +49,7 @@ The port adds a native toolbar button, translation popup, language settings and 
 - The provider still receives the **translated text and public/VPN IP address**. Privacy-enhanced requests are **not anonymity**. See [`docs/PRIVACY-UXP.md`](docs/PRIVACY-UXP.md).
 - Translation support does **not** include cross-origin iframe DOMs or every original WebExtension TWP feature. Google and Bing were tested on large pages, but provider availability cannot be guaranteed.
 - Storing translations on disk can expose personal/sensitive page text to anyone with access to the local profile. Enable persistent cache only if acceptable; turning it off does **not** delete prior entries. Private windows do not use the persistent cache.
-- **Beta software, not a stable release.** The 1.0.0b3 stable beta passed 58 offline regression suites. The b3a8 test branch adds a multilingual Auto regression suite; targeted page-controller and selected-text checks pass, but the complete suite and live browser/provider testing remain pending.
+- **Release candidate:** 1.0.0rc1 is a pre-release, not a final stable release. Before the RC1 metadata cleanup, the b3a8 source branch passed 59/59 offline regression suites. The maintainer also confirmed in Pale Moon that Google, Bing and experimental DeepL all translate the reported multilingual forum page correctly. The complete suite and clean package must be rerun against the final RC1 source tree.
 
 ## Install / update
 
@@ -85,29 +90,27 @@ Factories receive **explicit context dependencies** and share the original per-w
 
 For the historical a32 scheduler lifecycle and error recovery acceptance criteria see [`docs/STABILIZATION-CHECKLIST.md`](docs/STABILIZATION-CHECKLIST.md).
 
-## Manual smoke test for 1.0.0b3
+## Manual smoke test for 1.0.0rc1
 
-1. Install 1.0.0b3 over b2 or b3a7 without resetting prefs. Check Google/Bing page and selection translation, Restore, popup, hover and cache as appropriate.
-2. Toggle Privacy-enhanced translation requests; the original preference value must be preserved.
-3. Test the icon in default and custom themes, both normal and small toolbars; drag it into Customize Toolbar and back. Other toolbar icons must retain their sizing and sprite regions.
-4. Open right-click menu → **About TWP for Pale Moon**. Check that it displays the installed version (read dynamically) and no longer says Experimental/Prototype.
-5. Confirm the keyboard shortcuts, per-site rules and selection context menu still respond. Check the About dialog shows `1.0.0b3`. **DeepL remains experimental**.
-6. If a provider reports HTTP 429, verify that translation stops, shows a cooldown estimate and does not silently switch to another service. After repeated 502/503 errors, only a bounded number of requests should be sent; partial translation must remain restorable.
-
-
-7. In Preferences, export a JSON backup (no API key), modify settings, then import the backup and verify restoration. Confirm the cache and toolbar position are unchanged.
-8. Stress-test cancellation during an in-flight request: cancel halfway through, verify no late response rewrites the DOM, restore the original, then retry. Switch tabs during an active translation and verify only the intended tab is modified.
+1. Install RC1 over 1.0.0b3 in Pale Moon 35 without resetting preferences. Verify the add-on ID, toolbar placement, saved site rules, favorites, dictionary and shortcuts remain intact.
+2. On the reported multilingual Pale Moon forum page (document metadata declares `lang="en-US"` while the posts contain French and Czech), choose source **Auto** and test full-page translation with Google, Bing and DeepL. The maintainer has already confirmed that all three services translate this page correctly in the b3a8 test build.
+3. Test selected-text translation with Auto on both French and Czech text. Confirm an explicitly selected source language still overrides Auto.
+4. Verify automatic site/language rules continue to use the page's declared language metadata and are not changed by the manual Auto fix.
+5. Verify Restore original, dynamic content, cancellation during an in-flight request, and retry after a service error.
+6. In Preferences, export and import a JSON backup; confirm API key opt-in behavior and that the SQLite cache and toolbar placement are not included.
+7. Check the toolbar icon in default/custom themes and normal/compact toolbars; verify the About dialog displays `1.0.0rc1`.
+8. If a provider reports HTTP 429, verify that translation stops, shows a cooldown estimate and does not silently switch providers. DeepL remains experimental.
 
 ### On-page progress notices (introduced in 0.0.1a33)
 
 Floating translation progress notifications are **off by default**. Open **Preferences → Page translation** and enable **Show on-page translation progress notices** to restore them for diagnostics. The main TWP popup always reports translation status, and error notifications are displayed regardless of the preference. The preference is saved in `extensions.twpuxp.showPageProgress` (default `false`).
 
 
-## Beta provenance and support
+## Release candidate provenance and support
 
-This beta includes modified code based on **TWP – Translate Web Pages** by **FilipePS and contributors**, published under MPL 2.0. Its current upstream repository is <https://github.com/FilipePS/Traduzir-paginas-web>. It is **not an official FilipePS release**, and the upstream repository is not this port's support or issue tracker. The independent source repository is <https://github.com/Halvar666/twp-for-pale-moon>.
+This release candidate includes modified code based on **TWP – Translate Web Pages** by **FilipePS and contributors**, published under MPL 2.0. Its current upstream repository is <https://github.com/FilipePS/Traduzir-paginas-web>. It is **not an official FilipePS release**, and the upstream repository is not this port's support or issue tracker. The independent source repository is <https://github.com/Halvar666/twp-for-pale-moon>.
 
-The maintainer has tested the preceding beta candidates in Pale Moon and checked toolbar placement in Basilisk. The b3 dictionary is conservative and case-sensitive: it matches within individual text nodes, and splitting a sentence around protected terms may change translation fluency. Users should review results before relying on them. The maintainer has confirmed the provenance of the custom port icons; see `CREDITS-UXP.md` and `uxp/artwork/`.
+The maintainer has tested the release-candidate source in Pale Moon, including the multilingual Auto fix with Google, Bing and experimental DeepL, and checked toolbar placement in Basilisk. The b3 dictionary is conservative and case-sensitive: it matches within individual text nodes, and splitting a sentence around protected terms may change translation fluency. Users should review results before relying on them. The maintainer has confirmed the provenance of the custom port icons; see `CREDITS-UXP.md` and `uxp/artwork/`.
 
 ### Historical b2a1 test focus
 

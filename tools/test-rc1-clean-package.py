@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""b3a8: reproducible packaging, locale completeness and exact install targets."""
+"""RC1: reproducible packaging, locale completeness and exact install targets."""
 from pathlib import Path
 import hashlib
 import subprocess
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ('en-US', 'cs-CZ', 'de-DE', 'fr-FR', 'es-ES', 'pl-PL', 'sk-SK', 'it-IT')
 EM = '{http://www.mozilla.org/2004/em-rdf#}'
 RDF = '{http://www.w3.org/1999/02/22-rdf-syntax-ns#}'
-with tempfile.TemporaryDirectory(prefix='twp-b3a7-') as work:
+with tempfile.TemporaryDirectory(prefix='twp-rc1-') as work:
     paths = [Path(work)/'first.xpi', Path(work)/'second.xpi']
     for out in paths:
         subprocess.run([sys.executable, str(ROOT/'tools/build-uxp.py'), str(out)],
@@ -48,4 +48,4 @@ with tempfile.TemporaryDirectory(prefix='twp-b3a7-') as work:
         for locale in LOCALES:
             assert f'locale twpuxp {locale} chrome/locale/{locale}/' in manifest
     digest=hashlib.sha256(paths[0].read_bytes()).hexdigest()
-print('PASS clean release: two byte-identical packages, 63 runtime files, all 8 locales, unchanged install identity; SHA256 '+digest)
+print('PASS RC1 clean package: two byte-identical packages, 63 runtime files, all 8 locales, unchanged install identity; SHA256 '+digest)

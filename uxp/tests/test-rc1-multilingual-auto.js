@@ -1,4 +1,4 @@
-/* MPL-2.0. b3a8 regression: manual Auto on a multilingual page with misleading HTML language metadata. */
+/* MPL-2.0. RC1 regression: manual Auto on a multilingual page with misleading HTML language metadata. */
 'use strict';
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict');
 const base=path.resolve(__dirname,'../chrome/content');
@@ -109,6 +109,6 @@ async function run(){
   assert.equal(calls[0].source,'en',
     'automatic site translation must continue using declared page metadata');
   controller.restoreCurrentPage();
-  console.log('PASS b3a8 multilingual forum: manual Auto, explicit source, automatic metadata policy and restore');
+  console.log('PASS RC1 multilingual forum: manual Auto, explicit source, automatic metadata policy and restore');
 }
 run().catch(function(error){console.error(error);process.exit(1);});
