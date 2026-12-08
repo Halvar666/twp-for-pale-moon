@@ -6,7 +6,7 @@
 - [x] Confirm `uxp/install.rdf` and the packaged `README.txt` report `1.0.0rc1` (clean-package test).
 - [ ] Confirm the About dialog and Add-ons Manager display `1.0.0rc1`.
 - [x] Run `python3 tools/run-uxp-tests.py`; **59/59 suites passed**, zero failures/timeouts.
-- [x] Run the clean-package test; two XPI builds were byte-identical. SHA256: `5885272f96ddaeb4a1fd8ee6bbd05b30daaea0eb61c5368aaa61bfb089bbcf24`.
+- [x] Run the clean-package test; two XPI builds were byte-identical. SHA256: `7f89bcc8eae459625faee8e3266a3c0b8fa9fb027a92daecce71b4b20ec4d29c`.
 - [x] Confirm archive integrity, 63 runtime files, eight UI locales, both application targets and the unchanged add-on ID.
 
 ## Pale Moon verification
